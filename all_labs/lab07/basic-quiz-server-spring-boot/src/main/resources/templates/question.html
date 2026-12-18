@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Question')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <div class="card">
+        <div class="meta">
+            <span>Question <strong th:text="${quiz.currentNumber}">1</strong> of <span th:text="${quiz.total}">5</span></span>
+            <span>Score: <strong th:text="${quiz.score}">0</strong></span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" th:attr="aria-valuenow=${quiz.progressPercent}">
+            <span th:style="'width:' + ${quiz.progressPercent} + '%'"></span>
+        </div>
+
+        <div th:if="${error != null}" class="error" th:text="${error}"></div>
+
+        <p class="muted" th:text="${quiz.category} + ' quiz'">All quiz</p>
+        <p class="question-text" id="question-text" th:text="${quiz.current.question}">Question text</p>
+
+        <form th:action="@{/quiz/answer}" method="post">
+            <div class="choices">
+                <div class="choice">
+                    <input type="radio" id="trueOption" name="answer" value="true" />
+                    <label for="trueOption">True</label>
+                </div>
+                <div class="choice">
+                    <input type="radio" id="falseOption" name="answer" value="false" />
+                    <label for="falseOption">False</label>
+                </div>
+            </div>
+            <button class="btn" type="submit">Submit answer</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

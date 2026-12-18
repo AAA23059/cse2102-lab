@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Result')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <div class="card">
+        <h1>Result</h1>
+        <p th:text="'count: ' + ${count.count}"></p>
+        <p th:text="'id: ' + ${greeting.id}"></p>
+        <p th:text="'content: ' + ${greeting.content}"></p>
+        <a class="btn" th:href="@{/quiz}">Go to the quiz</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

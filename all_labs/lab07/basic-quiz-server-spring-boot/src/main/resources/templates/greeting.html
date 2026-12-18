@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Form')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <div class="card">
+        <h1>Form</h1>
+        <div th:object="${count}">
+            <p>Number: <span th:text="*{count}"></span></p>
+        </div>
+        <form action="#" th:action="@{/greeting}" th:object="${greeting}" method="post">
+            <p>Id: <input type="text" th:field="*{id}" /></p>
+            <p>Message: <input type="text" th:field="*{content}" /></p>
+            <p><button class="btn" type="submit">Submit</button> <input type="reset" value="Reset" /></p>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "question": "What is the capital of Connecticut?",
+    "category": "Geography",
+    "answers": [
+      { "answer": "Stamford", "isCorrect": false },
+      { "answer": "Storrs", "isCorrect": false },
+      { "answer": "Hartford", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What is the square root of 16?",
+    "category": "Mathematics",
+    "answers": [
+      { "answer": "4", "isCorrect": true },
+      { "answer": "8", "isCorrect": false },
+      { "answer": "16", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "What type of number is 101?",
+    "category": "Mathematics",
+    "answers": [
+      { "answer": "Prime", "isCorrect": true },
+      { "answer": "Composite", "isCorrect": false },
+      { "answer": "Neither", "isCorrect": false },
+      { "answer": "Both", "isCorrect": false }
+    ]
+  }
+]

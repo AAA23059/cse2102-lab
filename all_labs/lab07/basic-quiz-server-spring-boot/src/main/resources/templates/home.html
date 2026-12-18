@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+    <div class="card">
+        <h1>Welcome to the Quiz Server</h1>
+        <p class="muted">True/False questions with a progress bar, categories, shuffle and a full answer review at the end.
+            There are <strong th:text="${totalQuestions}">11</strong> questions in total.</p>
+        <form th:action="@{/quiz/start}" method="post">
+            <p>
+                <label for="category"><strong>Category</strong></label><br />
+                <select id="category" name="category">
+                    <option value="All">All categories</option>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}">Planets</option>
+                </select>
+            </p>
+            <p>
+                <label><input type="checkbox" name="shuffle" value="true" /> Shuffle the question order</label>
+            </p>
+            <button class="btn" type="submit">Start quiz</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

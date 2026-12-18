@@ -1,0 +1,3 @@
+For lab 4, I used python Flask to work with HTTP requests and backend endpoints. I added a new /factors POST endpoint to recieve an integer inINT. The endpoint then used a trial divison function to determine the prime factors of the given integer. If the number was prime, the endpoint would return then number by itself in a list. If the number is not prime, it would return the factors of the given integer in a list. 
+
+I also created basic unit tests to make sure the factoring endpoint returned the expected results. 
